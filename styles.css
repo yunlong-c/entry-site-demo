@@ -1,0 +1,116 @@
+:root {
+  --bg-top: #f6efe5;
+  --bg-bottom: #fffaf4;
+  --ink-strong: #2f261e;
+  --ink-soft: #6b5b4a;
+  --line: rgba(92, 64, 40, 0.14);
+  --card: rgba(255, 252, 247, 0.88);
+  --accent: #c46f2d;
+  --accent-soft: rgba(196, 111, 45, 0.12);
+  --shadow: 0 18px 45px rgba(109, 74, 45, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(circle at top left, rgba(231, 198, 159, 0.35), transparent 34%),
+    linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
+  color: var(--ink-strong);
+  font-family:
+    "Noto Sans SC",
+    "PingFang SC",
+    "Microsoft YaHei",
+    sans-serif;
+  line-height: 1.5;
+}
+
+.shell {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.panel {
+  backdrop-filter: blur(10px);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  max-width: 460px;
+  padding: 28px 22px;
+  text-align: left;
+  width: 100%;
+}
+
+.panel__pulse {
+  animation: pulse 1.6s ease-in-out infinite;
+  background: linear-gradient(135deg, var(--accent-soft), rgba(255, 255, 255, 0));
+  border-radius: 999px;
+  height: 12px;
+  margin-bottom: 16px;
+  width: 72px;
+}
+
+.eyebrow {
+  color: var(--ink-soft);
+  font-size: 0.84rem;
+  letter-spacing: 0.08em;
+  margin: 0 0 10px;
+  text-transform: uppercase;
+}
+
+.title {
+  font-size: clamp(1.6rem, 4.7vw, 2rem);
+  line-height: 1.2;
+  margin: 0 0 12px;
+}
+
+.status {
+  color: var(--ink-soft);
+  font-size: 1rem;
+  margin: 0;
+}
+
+.fallback {
+  color: var(--accent);
+  display: inline-flex;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: 18px;
+  text-decoration: none;
+}
+
+.fallback:hover,
+.fallback:focus-visible {
+  text-decoration: underline;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scaleX(0.94);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@media (min-width: 640px) {
+  .panel {
+    padding: 34px 30px;
+  }
+}
